@@ -1,0 +1,21 @@
+import { lugares } from '../dados/lugares.mjs';
+const agora = Date.now();
+const anterior = localStorage.getItem('ultimaVisitaSobre');
+const dias = Math.floor((agora - Number(anterior)) / 86400000);
+const mensagem = document.querySelector('#mensagem-visita');
+mensagem.textContent = anterior === null ? 'Boas-vindas! Entre em contato conosco caso tenha alguma dúvida.' : dias < 1 ? 'Já voltou? Que legal!' : `Seu último acesso foi há ${dias} ${dias === 1 ? 'dia' : 'dias'}.`;
+localStorage.setItem('ultimaVisitaSobre', String(agora));
+const galeria = document.querySelector('#lugares');
+lugares.forEach((lugar, i) => {
+  const cartao = document.createElement('article');
+  cartao.className = 'lugar';
+  cartao.style.gridArea = 'abcdefgh'[i];
+  const titulo = document.createElement('h2'); titulo.textContent = lugar.nome;
+  const figura = document.createElement('figure');
+  const foto = document.createElement('img'); foto.src = lugar.imagem; foto.alt = lugar.nome; foto.width = 300; foto.height = 200; foto.loading = i === 0 ? 'eager' : 'lazy'; figura.append(foto);
+  const endereco = document.createElement('address'); endereco.textContent = lugar.endereco;
+  const descricao = document.createElement('p'); descricao.textContent = lugar.descricao;
+  const botao = document.createElement('button'); botao.type = 'button'; botao.textContent = 'Saiba mais'; botao.setAttribute('aria-label', `Saiba mais sobre ${lugar.nome}`);
+  botao.addEventListener('click', () => { window.location.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(lugar.nome + ' Santo Antônio de Jesus Bahia'); });
+  cartao.append(titulo, figura, endereco, descricao, botao); galeria.append(cartao);
+});

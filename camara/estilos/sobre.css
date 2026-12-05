@@ -1,0 +1,14 @@
+.pagina-sobre { box-sizing: border-box; width: 100%; max-width: 1200px; margin: auto; padding: 1rem; }
+#mensagem-visita { padding: 1rem; background: #e9f0f5; color: #17334a; border-radius: .5rem; }
+#lugares { display: grid; gap: 1rem; grid-template-columns: minmax(0,1fr); grid-template-areas: "a" "b" "c" "d" "e" "f" "g" "h"; }
+#lugares .lugar { min-width: 0; display: flex; flex-direction: column; gap: .7rem; border: 1px solid #cbd5df; border-radius: .7rem; padding: 1rem; background: #fff; color: #203547; overflow-wrap: anywhere; }
+.lugar h2, .lugar p, .lugar figure { margin: 0; }
+.lugar h2 { font-size: 1.25rem; color: #17334a; }
+.lugar figure { overflow: hidden; border-radius: .4rem; }
+.lugar img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+.lugar button { margin-top: auto; background: #17334a; color: white; border: 0; border-radius: .4rem; padding: .8rem; cursor: pointer; }
+.lugar button:focus-visible { outline: 3px solid #a85a00; outline-offset: 3px; }
+@media (min-width:641px) { #lugares { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: "a b" "c d" "e f" "g h"; } }
+@media (min-width:1025px) { #lugares { grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-areas: "a a b c" "d e e f" "g g h h"; } }
+@media (min-width:641px) and (hover:hover) and (pointer:fine) { .lugar img { transition: transform .25s ease; } .lugar img:hover { transform: scale(1.06); } }
+@media (prefers-reduced-motion:reduce) { .lugar img { transition: none; } }
